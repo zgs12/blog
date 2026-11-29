@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="list">
+  <h1>{{ .Title }}</h1>
+  {{ if eq .Kind "taxonomy" }}<p class="sub">共 {{ len .Pages }} 篇</p>{{ end }}
+  <ul class="plain">
+    {{ range .Pages.ByDate.Reverse }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="meta">{{ .Date.Format "2006-01-02" }}</span>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

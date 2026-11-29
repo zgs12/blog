@@ -1,0 +1,23 @@
+baseURL = "https://zgs12.github.io/blog/"
+title = "张国盛的博客"
+locale = "zh-cn"
+defaultContentLanguage = "zh-cn"
+timeZone = "Asia/Shanghai"
+enableRobotsTXT = true
+summaryLength = 70
+
+[params]
+  author = "张国盛"
+  description = "前端 / 后端笔记与踩坑记录"
+  since = 2026
+
+[permalinks]
+  posts = "/posts/:year/:month/:slug/"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+    lineNos = false

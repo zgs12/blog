@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="post">
+  <h1>{{ .Title }}</h1>
+  <p class="meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    {{ with .Params.author }} · {{ . }}{{ end }}
+    {{ with .Params.tags }} · {{ range . }}<span class="tag">{{ . }}</span>{{ end }}{{ end }}
+  </p>
+  <div class="content">
+    {{ .Content }}
+  </div>
+  <p class="back"><a href="{{ "posts/" | relURL }}">← 返回文章列表</a></p>
+</article>
+{{ end }}

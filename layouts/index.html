@@ -1,0 +1,28 @@
+{{ define "main" }}
+<section class="hero">
+  <h1>{{ site.Title }}</h1>
+  <p class="sub">{{ site.Params.description }}</p>
+</section>
+
+<section class="posts">
+  <h2>最新文章</h2>
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ if $posts }}
+    {{ range $posts.ByDate.Reverse }}
+      <article class="card">
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          {{ with .Params.author }} · {{ . }}{{ end }}
+        </p>
+        <p class="summary">{{ .Summary | plainify | truncate 140 }}</p>
+        {{ with .Params.tags }}
+          <p class="tags">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</p>
+        {{ end }}
+      </article>
+    {{ end }}
+  {{ else }}
+    <p class="empty">还没有文章，去 <code>content/posts/</code> 里写第一篇吧。</p>
+  {{ end }}
+</section>
+{{ end }}
