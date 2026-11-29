@@ -24,7 +24,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; {{ site.Params.since }}–{{ now.Year }} {{ site.Params.author }} · Powered by <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> &amp; <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></p>
+    <p>&copy; {{ if eq site.Params.since now.Year }}{{ now.Year }}{{ else }}{{ site.Params.since }}–{{ now.Year }}{{ end }} {{ site.Params.author }} · Powered by <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> &amp; <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></p>
   </footer>
 </body>
 </html>
