@@ -18,6 +18,6 @@ summaryLength = 70
   [markup.goldmark.renderer]
     unsafe = true
   [markup.highlight]
-    style = "github"
+    style = "github-dark"
     noClasses = true
     lineNos = false
